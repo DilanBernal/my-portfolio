@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     siteName: "Dilan Bernal",
     images: [
       {
-        url: "https://dilan-portfolio.vercel.app/og-image.png",
+        url: "https://dilan-portfolio.vercel.app/images/og-image.png",
         width: 1200,
         height: 630,
         alt: "Dilan Bernal | Software Engineer",
