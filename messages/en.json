@@ -101,5 +101,10 @@
         }
       ]
     }
+  },
+  "Glossary": {
+    "0": "Basic",
+    "1": "Intermediate",
+    "2": "Advanced"
   }
 }

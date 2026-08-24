@@ -18,19 +18,19 @@ export default function AboutSection() {
   const skillGroups = [
     {
       label: "Frontend",
-      items: messages.MyInfo.skills.frontend,
+      items: skills.skills.frontend,
     },
     {
       label: "Backend",
-      items: messages.MyInfo.skills.backend,
+      items: skills.skills.backend,
     },
     {
       label: "Database",
-      items: messages.MyInfo.skills.database,
+      items: skills.skills.database,
     },
     {
       label: "Languages",
-      items: messages.MyInfo.skills.programmingLanguages,
+      items: skills.skills.programmingLanguages,
     },
   ];
 
@@ -67,12 +67,14 @@ export default function AboutSection() {
           <article key={group.label} className={styles.skillCard}>
             <h3>{group.label}</h3>
             <ul>
-              {group.items.map((skill) => (
-                <li key={skill.name}>
-                  <strong>{skill.name}</strong>
-                  <span>{skill.level}</span>
-                </li>
-              ))}
+              {group.items.list
+                .sort((a, b) => b.level - a.level)
+                .map((skill) => (
+                  <li key={skill.name}>
+                    <strong>{skill.name}</strong>
+                    <span>{messages.Glossary[Number(skill.level)]}</span>
+                  </li>
+                ))}
             </ul>
           </article>
         ))}

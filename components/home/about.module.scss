@@ -13,11 +13,21 @@
   max-width: 70ch;
   line-height: 1.7;
   color: rgba(245, 245, 245, 0.9);
+  position: relative;
+  padding-left: 20px;
+  &::before {
+    content: "";
+    left: 2px;
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background-color: rgba(245, 245, 245, 0.4);
+  }
 }
 
 .skillsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1rem;
   margin-top: 2rem;
 }
@@ -34,6 +44,31 @@
 .skillCard h3 {
   margin: 0 0 0.85rem;
   font-size: 1.05rem;
+  position: relative;
+  border-top: 2px white solid;
+  border-top-right-radius: 300px 150px;
+  &::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 2px;
+    bottom: -5px;
+    left: 10px;
+    border-radius: 20px;
+    background-color: white;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 150.5px;
+    height: 36px;
+    bottom: -9.444px;
+    transform: rotate(45deg);
+    width: 2px;
+    background-color: white;
+    border-radius: 20px;
+  }
 }
 
 .skillCard ul {

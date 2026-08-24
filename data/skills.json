@@ -21,7 +21,11 @@
         },
         {
           "name": "React",
-          "level": 0
+          "level": 1
+        },
+        {
+          "name": "NextJs",
+          "level": 1
         }
       ]
     },
@@ -39,6 +43,10 @@
         {
           "name": "Node.js",
           "level": 1
+        },
+        {
+          "name": "Nest.JS",
+          "level": 0
         }
       ]
     },
@@ -85,6 +93,14 @@
         {
           "name": "HTML",
           "level": 1
+        },
+        {
+          "name": "Dart",
+          "level": 0
+        },
+        {
+          "name": "Python",
+          "level": 0
         }
       ]
     }
