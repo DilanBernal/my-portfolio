@@ -1,11 +1,17 @@
 $light-text-color: rgba(245, 245, 245, 0.88);
 @mixin brandMark {
-  display: grid;
-  place-items: center;
+  display: flex;
   aspect-ratio: 1 / 1;
   border-radius: 22px;
   background: radial-gradient(circle at 30% 30%, #3b2f7c 0%, #19153d 70%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  position: relative;
+
+  img {
+    filter: invert(1);
+
+    aspect-ratio: 1/1;
+  }
 }
 
 .header {
@@ -43,11 +49,19 @@ $light-text-color: rgba(245, 245, 245, 0.88);
 
 .brandMark {
   @include brandMark;
+  $perimeter: 84px;
 
-  width: 84px;
+  width: $perimeter;
+  height: $perimeter;
+
   font-size: 3.2rem;
   font-weight: 800;
   letter-spacing: -0.08em;
+  img {
+    max-height: $perimeter/1.5;
+    max-width: $perimeter/1.5;
+    margin: auto;
+  }
 }
 
 .brandText {
@@ -167,6 +181,11 @@ $light-text-color: rgba(245, 245, 245, 0.88);
     $font-size: 1.6em;
     width: $font-size + 0.15;
     font-size: $font-size;
+    height: $font-size + 0.15;
+
+    img {
+      max-height: $font-size / 1.5;
+    }
   }
 
   .menuBlock {

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import styles from "./header.module.scss";
 import { Locale, usePortfolioLocale } from "@/lib/locale-context";
 
@@ -10,7 +11,9 @@ export default function Header() {
     <header className={styles.header}>
       <nav className={styles.nav}>
         <div className={styles.brandBlock}>
-          <span className={styles.brandMark}>D</span>
+          <span className={styles.brandMark}>
+            <Image fill src={"/images/MyLogo.svg"} alt={"Dilan Logo"} />
+          </span>
           <span className={styles.brandText}>Software Developer</span>
         </div>
         <div className={styles.menuBlock}>

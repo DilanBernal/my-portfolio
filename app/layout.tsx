@@ -17,8 +17,35 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio Dilan Felipe Bernal Castaño",
+  title: "Dilan Felipe Bernal Castaño | Software Engineer",
+  icons: {
+    icon: "/public/images/MyLogo.png",
+    apple: "/public/images/MyLogo.png",
+    other: {
+      rel: "apple-touch-icon-precomposed",
+      url: "/public/images/MyLogo.png",
+    },
+  },
+  category: "Portfolio",
   description: "Portafolio de Dilan Felipe Bernal Castaño",
+  openGraph: {
+    title: "Dilan Bernal | Software Engineer",
+    description:
+      "Portafolio personal de Dilan Bernal, estudiante de Ingeniería de Software.",
+
+    url: "https://dilan-portfolio.vercel.app/",
+    siteName: "Dilan Bernal",
+    images: [
+      {
+        url: "https://dilan-portfolio.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Dilan Bernal | Software Engineer",
+      },
+    ],
+    locale: "es_CO",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -37,7 +64,7 @@ export default function RootLayout({
           {children}
         </LocaleProvider>
 
-        {process.env.NODE_ENV === 'production' && (
+        {process.env.NODE_ENV === "production" && (
           <>
             <Analytics />
             <SpeedInsights />
