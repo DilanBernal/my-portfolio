@@ -1,7 +1,7 @@
 import { Mail } from "lucide-react";
 import Image from "next/image";
 import { BsGithub, BsLinkedin } from "react-icons/bs";
-export type AVAILABLE_ICONS = "linkedin" | "github" | "email";
+export type AVAILABLE_ICONS = "linkedin" | "github" | "email" | string;
 
 type props = {
   icon: AVAILABLE_ICONS;

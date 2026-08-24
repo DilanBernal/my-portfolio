@@ -30,7 +30,7 @@ export default function HeroSection() {
         <Image fill src={"/images/My-Photo.png"} alt={"Foto de Dilan"}></Image>
       </div>
       <section className={s.socialLinks}>
-        {socialItems.map((item: SocialItem, i) => (
+        {socialItems.map((item, i) => (
           <a
             key={`${item.name}-${i}`}
             href={item.info.link}
@@ -43,7 +43,7 @@ export default function HeroSection() {
               style={{ backgroundColor: item.info.color }}
             >
               <DinamicIcon icon={item.info.icon} width={19} color="#fff" />
-              {messages.Home.heroSection.social[item.name]}
+              {(messages.Home.heroSection.social as any)[item.name]}
             </span>
           </a>
         ))}

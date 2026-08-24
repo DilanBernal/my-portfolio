@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./header.module.scss";
-import { usePortfolioLocale } from "@/lib/locale-context";
+import { Locale, usePortfolioLocale } from "@/lib/locale-context";
 
 export default function Header() {
   const { locale, messages, setLocale } = usePortfolioLocale();
@@ -26,7 +26,7 @@ export default function Header() {
             <select
               name="language"
               id="language-switch"
-              onChange={(e) => setLocale(e.target.value)}
+              onChange={(e) => setLocale(e.target?.value as Locale)}
             >
               <option
                 value="es"

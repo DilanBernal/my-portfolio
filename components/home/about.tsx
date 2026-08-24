@@ -42,21 +42,21 @@ export default function AboutSection() {
           .replace("{MyInfo.university}", messages.MyInfo.university.name)
           .replace(
             "{MyInfo.skills.frontend}",
-            skills.skills.frontend.list
+            [...skills.skills.frontend.list]
               .sort((a, b) => b.level - a.level)
               .map((x) => x.name)
               .join(", "),
           )
           .replace(
             "{MyInfo.skills.backend}",
-            skills.skills.backend.list
+            [...skills.skills.backend.list]
               .sort((a, b) => b.level + a.level)
               .map((x) => x.name)
               .join(", "),
           )
           .replace(
             "{MyInfo.skills.database}",
-            skills.skills.database.list
+            [...skills.skills.database.list]
               .sort((a, b) => b.level - a.level)
               .map((x) => x.name)
               .join(", "),
@@ -72,7 +72,7 @@ export default function AboutSection() {
                 .map((skill) => (
                   <li key={skill.name}>
                     <strong>{skill.name}</strong>
-                    <span>{messages.Glossary[Number(skill.level)]}</span>
+                    <span>{(messages.Glossary as any)[Number(skill.level)]}</span>
                   </li>
                 ))}
             </ul>
