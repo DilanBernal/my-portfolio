@@ -1,28 +1,29 @@
 {
   "Home": {
     "heroSection": {
-      "greeting1": "¡Hola!, yo soy un",
-      "greeting2": "con experiencia en",
+      "greeting1": "Hi!, I'm ",
+      "greeting2": "with experience in",
       "experiences": [
-        "Desarrollo de aplicaciones web",
-        "Desarrollo de aplicaciones backend"
+        "Web development",
+        "Backend development",
+        "Mobile development"
       ],
       "social": {
-        "linkedin": "Mi linkedin",
-        "github": "Mi GitHub",
-        "mail": "Mi correo"
+        "linkedin": "My linkedin",
+        "github": "My GitHub",
+        "mail": "My correo"
       }
     },
     "about": {
-      "title": "Sobre mi",
+      "title": "About me",
       "summary1": {
-        "description1": "Soy un estudiante de",
-        "description2": "pronto a graduarse de",
+        "description1": "I'm student of",
+        "description2": "soon to graduate",
         "description3": "con experiencia en desarrollo frontend con los frameworks:",
         "description4": "desarrollo backend con los frameworks:",
         "description5": "y desarrollo de bases de datos con:",
-        "description6": "Soy apasionado por la tecnología y siempre estoy buscando nuevos desafíos para mejorar mis habilidades.",
-        "connector1": "a nivel"
+        "description6": "Soy una persona apasionada por la tecnología y siempre estoy buscando nuevos desafíos para mejorar mis habilidades.",
+        "connector1": "a nivela"
       },
       "summary2": {
         "description1": "Desde pequeño me ha atraído la tecnología, siendo de las personas que le entregaba a los profesores los trabajos de primera, ayudando a mis compañeros y haciendo trabajo extra por entretenimiento",
@@ -32,17 +33,17 @@
     }
   },
   "Header": {
-    "about": "Sobre mi",
+    "about": "About me",
     "portfolio": "Portafolio",
-    "contact": "Contacto"
+    "contact": "Contact"
   },
   "MyInfo": {
     "university": {
       "name": "Uniempresarial",
-      "status": "actualmente en 5 semestre",
+      "status": "pronto a graduarme",
       "extra": "Universidad de la Cámara de Comercio De Bogotá"
     },
-    "position": "Ingeniero de Software",
+    "position": "Software engineer ",
     "skills": {
       "frontend": [
         {

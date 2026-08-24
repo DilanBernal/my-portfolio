@@ -1,51 +1,54 @@
 "use client";
 
-import { Mail } from "lucide-react";
-import { BsGithub, BsLinkedin } from "react-icons/bs";
 import { usePortfolioLocale } from "@/lib/locale-context";
-import styles from './hero-section.module.scss';
+import s from "./hero-section.module.scss";
+import Image from "next/image";
+import socialItems from "@/data/social-items.json";
+import type { SocialItem } from "@/lib/models/social-item";
+import DinamicIcon from "../util/dynamic-icon";
 
 export default function HeroSection() {
   const { messages } = usePortfolioLocale();
   const skillNames = messages.Home.heroSection.experiences;
-
+  console.log(Array.from(messages.Home.heroSection.social as any));
 
   return (
-    <article id="hero" className={styles.heroSection}>
+    <article id="hero" className={s.heroSection}>
       <h1 className="mt-5">
         Dilan Felipe <br />
         Bernal Castaño
       </h1>
-      <div className={styles.heroCopy}>
+      <div className={s.heroCopy}>
         <p>
           {messages.Home.heroSection.greeting1}
           {messages.MyInfo.position} {messages.Home.heroSection.greeting2}{" "}
-          {skillNames.join(", ")}
+          {skillNames.join(", ")}.
         </p>
-      </div >
-      <section className={styles.socialLinks}>
-        <a href="https://co.linkedin.com/in/dilan-felipe-bernal-casta%C3%B1o-13795a302?trk=people-guest_people_search-card" className={`${styles.socialLinkContainer} ${styles.socialLinkContainerLinkedin}`} target="_blank" rel="noopener noreferrer">
-          <span className={`${styles.socialLink} ${styles.socialLinkedin}`}>
-            <BsLinkedin />
-            {messages.Home.heroSection.social.linkedin}
-          </span>
-        </a>
-        <a href="https://www.github.com/DilanBernal" target="_blank" rel="noopener noreferrer" className={styles.socialLinkContainer}>
-          <span className={`${styles.socialLink} ${styles.socialGithub}`}>
-            <BsGithub />
-            {messages.Home.heroSection.social.github}
-          </span>
-        </a>
-        <a href="mailto:dilanfbernalc@gmail.com" target="_blank" rel="noopener noreferrer" className={`${styles.socialLinkContainer} ${styles.socialLinkContainerEmail}`}>
-          <span className={`${styles.socialLink} ${styles.socialMail}`}>
-            <Mail />
-            {messages.Home.heroSection.social.mail}
-          </span>
-        </a>
+      </div>
+
+      <div className={s.heroSectionPhoto}>
+        <Image fill src={"/images/My-Photo.png"} alt={"Foto de Dilan"}></Image>
+      </div>
+      <section className={s.socialLinks}>
+        {socialItems.map((item: SocialItem) => (
+          <>
+            <a
+              href={item.info.link}
+              className={`${s.socialLinkContainer}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span
+                className={`${s.socialLink}`}
+                style={{ backgroundColor: item.info.color }}
+              >
+                <DinamicIcon icon={item.info.icon} width={19} color="#fff" />
+                {messages.Home.heroSection.social[item.name]}
+              </span>
+            </a>
+          </>
+        ))}
       </section>
-      <span className={styles.heroSectionPhoto}>
-        <span></span>
-      </span>
-    </article >
+    </article>
   );
 }

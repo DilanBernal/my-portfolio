@@ -1,0 +1,80 @@
+{
+  "skills": {
+    "frontend": {
+      "key": "frontendSkill",
+      "list": [
+        {
+          "name": "Angular",
+          "level": 1
+        },
+        {
+          "name": "Vue",
+          "level": 0
+        }
+      ]
+    },
+    "backend": {
+      "key": "backend",
+      "list": [
+        {
+          "name": "Spring Boot",
+          "level": 0
+        },
+        {
+          "name": "Asp.Net",
+          "level": 1
+        },
+        {
+          "name": "Node.js",
+          "level": 1
+        }
+      ]
+    },
+    "database": {
+      "key": "database",
+      "list": [
+        {
+          "name": "MySQL",
+          "level": 0
+        },
+        {
+          "name": "SQL Server",
+          "level": 1
+        },
+        {
+          "name": "Postgres SQL",
+          "level": 1
+        },
+        {
+          "name": "MongoDB",
+          "level": 0
+        }
+      ]
+    },
+    "programmingLanguages": {
+      "key": "languages",
+      "list": [
+        {
+          "name": "Java",
+          "level": 0
+        },
+        {
+          "name": "C#",
+          "level": 1
+        },
+        {
+          "name": "JavaScript",
+          "level": 1
+        },
+        {
+          "name": "TypeScript",
+          "level": 1
+        },
+        {
+          "name": "HTML",
+          "level": 1
+        }
+      ]
+    }
+  }
+}

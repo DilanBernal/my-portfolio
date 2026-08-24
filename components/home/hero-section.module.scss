@@ -1,5 +1,4 @@
 $animation-time: 0.2s;
-$shadow-polaroid-color: rgb(105, 105, 105);
 
 .heroSection {
   display: flex;
@@ -51,32 +50,6 @@ $shadow-polaroid-color: rgb(105, 105, 105);
   position: relative;
 }
 
-.socialLinkContainer::before {
-  content: "";
-  background-color: black;
-  position: absolute;
-  width: 20px;
-  height: 18px;
-  left: 20%;
-  top: -100%;
-  border: 5px solid whitesmoke;
-  border-radius: 20px;
-  clip-path: polygon(0% 0%, 100% 40%, 100% 100%, 0 100%);
-}
-
-.socialLinkContainer::after {
-  content: "";
-  background-color: black;
-  position: absolute;
-  width: 20px;
-  height: 18px;
-  right: 20%;
-  top: -100%;
-  border: 5px solid whitesmoke;
-  clip-path: polygon(0% 40%, 100% 0%, 100% 100%, 0 100%);
-  border-radius: 20px;
-}
-
 .socialLink {
   width: 150px;
   justify-content: center;
@@ -87,69 +60,10 @@ $shadow-polaroid-color: rgb(105, 105, 105);
   position: relative;
   gap: 0.5rem;
   transition: all 0.2s;
-
-  clip-path: polygon(
-    0% 0%,
-    10% 25%,
-    20% 0%,
-    30% 25%,
-    40% 0%,
-    50% 25%,
-    60% 0%,
-    70% 25%,
-    80% 0%,
-    90% 25%,
-    100% 0%,
-    100% 70%,
-    90% 100%,
-    80% 75%,
-    70% 100%,
-    60% 75%,
-    50% 100%,
-    40% 75%,
-    30% 100%,
-    20% 75%,
-    10% 100%,
-    0% 70%
-  );
 }
 
 .socialLinkContainer:hover > .socialLink {
   transition: all 0.2s ease-in-out;
-  clip-path: polygon(
-    0% 20%,
-    10% 45%,
-    20% 20%,
-    30% 45%,
-    40% 20%,
-    50% 45%,
-    60% 20%,
-    70% 45%,
-    80% 20%,
-    90% 45%,
-    100% 20%,
-    100% 55%,
-    90% 85%,
-    80% 60%,
-    70% 85%,
-    60% 60%,
-    50% 85%,
-    40% 60%,
-    30% 85%,
-    20% 60%,
-    10% 85%,
-    0% 60%
-  );
-}
-
-.socialLinkContainerLinkedin {
-  rotate: -20deg;
-  transform: translateY(100%);
-}
-
-.socialLinkContainerEmail {
-  rotate: 20deg;
-  transform: translateY(100%);
 }
 
 .socialLinks {
@@ -161,98 +75,18 @@ $shadow-polaroid-color: rgb(105, 105, 105);
   width: 100%;
 }
 
-.socialLinkedin {
-  background-color: #0a66c2;
-}
-
-.socialGithub {
-  background-color: #181717;
-}
-
-.socialMail {
-  background-color: #8b6179;
-}
-
 .heroSectionPhoto {
-  display: inline-block;
-  margin-top: 3rem;
+  aspect-ratio: 1/1 !important;
   min-width: 200px;
   width: min(100%, 280px);
-  height: 400px;
-  max-height: 40vh;
-  padding: 5px;
   overflow: hidden;
   position: relative;
-  padding-bottom: 70px;
   animation: photoEntry 400ms ease-in-out;
-  box-shadow: -2px 3px 2px $shadow-polaroid-color;
-  filter: grayscale(0.35);
-  perspective: 200em;
-  border: none;
-  background:
-    radial-gradient(
-      circle at 30% 35%,
-      rgba(255, 255, 255, 0.25),
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 65% 45%,
-      rgba(255, 255, 255, 0.18),
-      transparent 20%
-    ),
-    linear-gradient(145deg, #f1f1f1 0%, #c7c7c7 42%, #9f9f9f 100%);
-  rotate: 4deg;
-  transition: all 0.5s;
-}
-
-.heroSectionPhoto::after {
-  content: "";
-  width: 100%;
-  height: 100%;
-  display: block;
-  background: #f5f5f5 url("/images/My-Photo.png") center / cover no-repeat;
-  border: 0.2px rgb(175, 175, 175) solid;
-  background-size: cover;
-  border-radius: 1px;
-}
-
-.heroSectionPhoto::before {
-  content: "Dilan Bernal";
-  font-size: 2em;
-  bottom: 4%;
-  position: absolute;
-  width: 94%;
-  border-bottom: 3px rgba(128, 128, 128, 0.5) dashed;
-  left: 3%;
-  padding-bottom: 0;
-  font-family: cursive;
-}
-
-.heroSectionPhoto:hover {
-  transform: scale(1.08);
-  filter: grayscale(0);
-  rotate: 2deg;
-  box-shadow: 5px 5px 3px $shadow-polaroid-color;
-
-  span {
-    animation: outShadow $animation-time forwards;
-    background: none;
+    filter: drop-shadow(15px 30px 20px black);
+  img {
+    // filter;
+    object-fit: contain;
   }
-}
-
-.heroSectionPhoto span {
-  position: absolute;
-  right: 0;
-  animation: inShadow $animation-time forwards;
-  top: 0;
-  width: 100%;
-  background: radial-gradient(
-    circle at 200% -60%,
-    rgba(28, 28, 28, 1) 10%,
-    transparent 80%
-  );
-  transition: 0.5s;
-  height: 100%;
 }
 
 @keyframes breathing {
@@ -302,7 +136,6 @@ $shadow-polaroid-color: rgb(105, 105, 105);
 @keyframes photoEntry {
   0% {
     rotate: -10deg;
-    box-shadow: 20px 20px 10px gray;
     scale: 1.4;
     transform: translate(100%, 20%);
   }

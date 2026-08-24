@@ -1,9 +1,20 @@
+$light-text-color: rgba(245, 245, 245, 0.88);
+@mixin brandMark {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  border-radius: 22px;
+  background: radial-gradient(circle at 30% 30%, #3b2f7c 0%, #19153d 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
 .header {
   position: fixed;
   inset: 0 auto 0 0;
   width: 170px;
   z-index: 20;
   padding: 0.75rem;
+  animation: entrada 0.5s ease-out;
 }
 
 .nav {
@@ -31,17 +42,12 @@
 }
 
 .brandMark {
-  display: grid;
-  place-items: center;
+  @include brandMark;
+
   width: 84px;
-  height: 84px;
-  border-radius: 22px;
-  background: radial-gradient(circle at 30% 30%, #3b2f7c 0%, #19153d 70%);
-  color: rgba(255, 255, 255, 0.7);
   font-size: 3.2rem;
   font-weight: 800;
   letter-spacing: -0.08em;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .brandText {
@@ -49,7 +55,7 @@
   font-weight: 500;
   text-align: center;
   line-height: 1.2;
-  color: rgba(255, 255, 255, 0.88);
+  color: $light-text-color;
 }
 
 .menuBlock {
@@ -57,6 +63,7 @@
   gap: 1rem;
   align-content: center;
   justify-items: start;
+  flex-grow: 1;
   padding-bottom: 1rem;
 }
 
@@ -87,7 +94,41 @@
     background-color 180ms ease,
     border-color 180ms ease;
   font-size: 0.95rem;
-  color: rgba(245, 245, 245, 0.88);
+}
+
+.languageSwitch select {
+  border-radius: 20px;
+  background-color: transparent;
+  border-color: transparent;
+  color: $light-text-color;
+  padding: 0.3lh 1.2em;
+  option {
+    background-color: #3b2f7cdf;
+    color: $light-text-color;
+    border-width: 0px;
+    font-size: 0.8em;
+  }
+}
+.languageSwitch select,
+::picker(select) {
+  appearance: base-select;
+}
+::picker(select) {
+  background-color: #3b2f7c4f;
+  border-radius: 2px;
+  border: 0;
+  color: $light-text-color;
+  animation: entrada 0.2s ease-in-out;
+}
+.languageSwitch select::picker-icon {
+  content: ">";
+  transform: rotate(90deg);
+  transition: 0.2s transform;
+}
+
+.languageSwitch select:open::picker-icon {
+  transform: rotate(calc(90deg * 3));
+  transition: 0.2s transform;
 }
 
 .links a:hover,
@@ -105,9 +146,10 @@
 
 @media (max-width: 900px) {
   .header {
-    position: static;
+    position: fixed;
     width: 100%;
     padding: 0.75rem 0.75rem 0;
+    animation-duration: 0;
   }
 
   .nav {
@@ -121,14 +163,33 @@
   .brandBlock {
     padding-top: 0;
   }
-
-  .menuBlock {
-    justify-items: end;
-    padding-bottom: 0;
+  .brandMark {
+    $font-size: 1.6em;
+    width: $font-size + 0.15;
+    font-size: $font-size;
   }
 
-  .links,
-  .languageSwitch {
-    align-items: flex-end;
+  .menuBlock {
+    display: flex;
+    justify-items: end;
+    align-items: end;
+    align-content: end;
+    padding-bottom: 0;
+    ul {
+      margin: 0 auto;
+      flex-direction: row;
+    }
+  }
+  .languageSwitch svg {
+    display: none;
+  }
+}
+
+@keyframes entrada {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
   }
 }

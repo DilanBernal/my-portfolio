@@ -5,7 +5,8 @@
       "greeting2": "con experiencia en ",
       "experiences": [
         "Desarrollo de aplicaciones web",
-        "Desarrollo de aplicaciones backend"
+        "Desarrollo de aplicaciones backend",
+        "Desarrollo de aplicaciones móviles"
       ],
       "social": {
         "linkedin": "Mi linkedin",
@@ -85,11 +86,11 @@
       "programmingLanguages": [
         {
           "name": "Java",
-          "level": "Intermedio"
+          "level": "Básico"
         },
         {
           "name": "C#",
-          "level": "Básico"
+          "level": "Intermedio"
         },
         {
           "name": "JavaScript",
