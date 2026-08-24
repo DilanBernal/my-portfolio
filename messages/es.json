@@ -17,12 +17,7 @@
     "about": {
       "title": "Sobre mi",
       "summary1": {
-        "description1": "Soy un estudiante de",
-        "description2": "pronto a graduarse de",
-        "description3": "con experiencia en desarrollo frontend con los frameworks:",
-        "description4": "desarrollo backend con los frameworks:",
-        "description5": "y desarrollo de bases de datos con:",
-        "description6": "Soy apasionado por la tecnología y siempre estoy buscando nuevos desafíos para mejorar mis habilidades.",
+        "description": "Soy un estudiante de {MyInfo.university} pronto a graduarse. Cuento con experiencia en desarrollo frontend con los frameworks {MyInfo.skills.frontend}, desarrollo backend con los frameworks: {MyInfo.skills.backend} y desarrollo de bases de datos con: {MyInfo.skills.database}. Soy una persona apasionada por la tecnología buscando una oportunidad para desafiarme a mi mismo y poder entegar todas mis capacidades.",
         "connector1": "a nivel"
       },
       "summary2": {

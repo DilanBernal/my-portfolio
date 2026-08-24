@@ -2,6 +2,7 @@
 
 import styles from "./about.module.scss";
 import { usePortfolioLocale } from "@/lib/locale-context";
+import skills from "@/data/skills.json";
 
 type SkillEntry = {
   name: string;
@@ -37,7 +38,29 @@ export default function AboutSection() {
     <section id="about" className={styles.aboutSection}>
       <h2>{messages.Home.about.title}</h2>
       <p>
-        {messages.Home.about.summary1.description1} {messages.MyInfo.university.name} {messages.Home.about.summary1.description2} {messages.MyInfo.university.extra} {messages.MyInfo.university.status}. {messages.Home.about.summary1.description3} {formatSkillList(messages.MyInfo.skills.frontend)}. {messages.Home.about.summary1.description4} {formatSkillList(messages.MyInfo.skills.backend)}. {messages.Home.about.summary1.description5} {formatSkillList(messages.MyInfo.skills.database)}. {messages.Home.about.summary1.description6}
+        {messages.Home.about.summary1.description
+          .replace("{MyInfo.university}", messages.MyInfo.university.name)
+          .replace(
+            "{MyInfo.skills.frontend}",
+            skills.skills.frontend.list
+              .sort((a, b) => b.level - a.level)
+              .map((x) => x.name)
+              .join(", "),
+          )
+          .replace(
+            "{MyInfo.skills.backend}",
+            skills.skills.backend.list
+              .sort((a, b) => b.level + a.level)
+              .map((x) => x.name)
+              .join(", "),
+          )
+          .replace(
+            "{MyInfo.skills.database}",
+            skills.skills.database.list
+              .sort((a, b) => b.level - a.level)
+              .map((x) => x.name)
+              .join(", "),
+          )}
       </p>
       <div className={styles.skillsGrid}>
         {skillGroups.map((group) => (

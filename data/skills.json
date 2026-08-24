@@ -10,6 +10,18 @@
         {
           "name": "Vue",
           "level": 0
+        },
+        {
+          "name": "React Native",
+          "level": 0
+        },
+        {
+          "name": "Flutter",
+          "level": 0
+        },
+        {
+          "name": "React",
+          "level": 0
         }
       ]
     },
