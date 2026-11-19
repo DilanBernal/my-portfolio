@@ -1,7 +1,9 @@
-import { AVAILABLE_ICONS } from "@/components/util/dynamic-icon";
+import type { AVAILABLE_ICONS } from "@/components/util/dynamic-icon";
+
+export type SocialName = "linkedin" | "github" | "mail";
 
 export type SocialItem = {
-  name: string;
+  name: SocialName;
   info: SocialItemInfo;
 };
 

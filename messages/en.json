@@ -2,105 +2,114 @@
   "Home": {
     "heroSection": {
       "greeting1": "Hi!, I'm ",
-      "greeting2": "with experience in",
+      "greeting2": "with experience in ",
       "experiences": [
         "Web development",
         "Backend development",
         "Mobile development"
       ],
       "social": {
-        "linkedin": "My linkedin",
+        "linkedin": "My LinkedIn",
         "github": "My GitHub",
-        "mail": "My correo"
+        "mail": "My email"
       }
     },
     "about": {
       "title": "About me",
       "summary1": {
-        "description": "I'm student of {MyInfo.university} soon to graduate. I have experience in frontend development with: {MyInfo.skills.frontend}, backend development with: {MyInfo.skills.backend} and database development with: {MyInfo.skills.database}. I'm a tech lover searching a oportunity to desafiate my self and bring all my capabilities.",
-        "connector1": "a nivela"
+        "description": "I am a student at {university}, about to graduate. I have experience in frontend development with {frontend}, backend development with {backend}, and database development with {database}. I am passionate about technology and looking for an opportunity to challenge myself and bring all my capabilities."
       },
       "summary2": {
-        "description1": "Desde pequeño me ha atraído la tecnología, siendo de las personas que le entregaba a los profesores los trabajos de primera, ayudando a mis compañeros y haciendo trabajo extra por entretenimiento",
-        "description2": "En mi adolecencia me empezaron a interesar las computadoras en sentido de hardware, por lo que en  mi familia siempre les terminaba ayudando con la tecnologia, sea con un programa, a comprar un equipo tecnologico o algo parecido, lo cual en ese tiempo me gustaba bastante",
-        "description3": "Para mi ultimo año en el colegio, teniamos de proyecto de grado hacer una aplicacion de cualquier tipo, y con mi equipo elegimos un videojuego, que termine programando en su mayoria con Unity y C#"
+        "description1": "Technology has fascinated me since I was a child. I was usually among the first to hand in assignments to my teachers, and I enjoyed helping my classmates and doing extra work for fun",
+        "description2": "In my teens I became interested in computer hardware, so my family often came to me for help with technology, whether it was a program, buying a device, or something similar, which I enjoyed a lot at the time",
+        "description3": "In my final year of school, our graduation project required building an application of any kind. My team chose a video game, which I mostly programmed with Unity and C#"
+      },
+      "skillGroups": {
+        "frontendSkill": "Frontend",
+        "backend": "Backend",
+        "database": "Databases",
+        "languages": "Languages"
       }
     }
   },
+  "Projects": {
+    "title": "Projects",
+    "subtitle": "A selection of academic and personal projects where I have applied my development skills.",
+    "technologies": "Technologies",
+    "viewCode": "View code",
+    "viewDemo": "View demo",
+    "items": {
+      "portfolio": {
+        "name": "Personal Portfolio",
+        "description": "Bilingual portfolio built with Next.js, React and next-intl, featuring static rendering, localized metadata and deployment on Vercel."
+      },
+      "inventory": {
+        "name": "Inventory System",
+        "description": "Inventory management application with authentication, CRUD operations, stock control and reports."
+      },
+      "unityGame": {
+        "name": "Capstone Video Game",
+        "description": "Video game developed as a capstone project, with gameplay mechanics, UI and progression implemented in Unity and C#."
+      }
+    }
+  },
+  "Experience": {
+    "title": "Experience",
+    "subtitle": "Academic experience and featured projects.",
+    "current": "Current",
+    "technologies": "Technologies",
+    "items": {
+      "academicProjects": {
+        "company": "Academic and personal projects",
+        "role": "Full Stack Developer",
+        "period": "2022 — Present",
+        "description": "Web and backend application development for university projects, applying best practices, version control and teamwork."
+      },
+      "degreeProject": {
+        "company": "Uniempresarial",
+        "role": "Game Developer",
+        "period": "2025 — 2026",
+        "description": "Lead programming of a video game in Unity and C#, including gameplay logic, UI and testing."
+      }
+    }
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Let's work together",
+    "subtitle": "I'm open to web, backend and mobile development opportunities. Reach out and let's talk about your project.",
+    "cta": "Send an email",
+    "emailLabel": "Email"
+  },
+  "Footer": {
+    "rights": "All rights reserved.",
+    "builtWith": "Built with",
+    "backToTop": "Back to top"
+  },
   "Header": {
     "about": "About me",
-    "portfolio": "Portafolio",
-    "contact": "Contact"
+    "projects": "Projects",
+    "experience": "Experience",
+    "contact": "Contact",
+    "brand": "Software Developer"
+  },
+  "Accessibility": {
+    "skipToContent": "Skip to content",
+    "language": "Language",
+    "socialLinks": "Social links",
+    "mainNavigation": "Main navigation"
+  },
+  "Metadata": {
+    "title": "Dilan Felipe Bernal Castaño | Software Engineer",
+    "description": "Portfolio of Dilan Felipe Bernal Castaño, a software engineer experienced in web, backend, and mobile development.",
+    "ogImageAlt": "Dilan Bernal | Software Engineer"
   },
   "MyInfo": {
     "university": {
       "name": "Uniempresarial",
-      "status": "pronto a graduarme",
+      "status": "soon to graduate",
       "extra": "Universidad de la Cámara de Comercio De Bogotá"
     },
-    "position": "Software engineer ",
-    "skills": {
-      "frontend": [
-        {
-          "name": "Angular",
-          "level": "Intermedio"
-        },
-        {
-          "name": "Vue",
-          "level": "Básico"
-        }
-      ],
-      "backend": [
-        {
-          "name": "Spring Boot",
-          "level": "Intermedio"
-        },
-        {
-          "name": "Asp.Net",
-          "level": "Básico"
-        },
-        {
-          "name": "Node.js",
-          "level": "Básico"
-        }
-      ],
-      "database": [
-        {
-          "name": "MySQL",
-          "level": "Intermedio"
-        },
-        {
-          "name": "SQL Server",
-          "level": "Intermedio"
-        },
-        {
-          "name": "MongoDB",
-          "level": "Básico"
-        }
-      ],
-      "programmingLanguages": [
-        {
-          "name": "Java",
-          "level": "Intermedio"
-        },
-        {
-          "name": "C#",
-          "level": "Básico"
-        },
-        {
-          "name": "JavaScript",
-          "level": "Intermedio"
-        },
-        {
-          "name": "TypeScript",
-          "level": "Intermedio"
-        },
-        {
-          "name": "HTML",
-          "level": "Intermedio"
-        }
-      ]
-    }
+    "position": "Software Engineer"
   },
   "Glossary": {
     "0": "Basic",

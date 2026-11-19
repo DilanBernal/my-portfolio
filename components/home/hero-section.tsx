@@ -1,16 +1,14 @@
-"use client";
-
-import { usePortfolioLocale } from "@/lib/locale-context";
-import s from "./hero-section.module.scss";
 import Image from "next/image";
-import socialItems from "@/data/social-items.json";
-import type { SocialItem } from "@/lib/models/social-item";
+import { getTranslations } from "next-intl/server";
+import { socialItems } from "@/lib/social-items";
 import DinamicIcon from "../util/dynamic-icon";
+import s from "./hero-section.module.scss";
 
-export default function HeroSection() {
-  const { messages } = usePortfolioLocale();
-  const skillNames = messages.Home.heroSection.experiences;
-  console.log(Array.from(messages.Home.heroSection.social as any));
+export default async function HeroSection() {
+  const t = await getTranslations("Home.heroSection");
+  const tInfo = await getTranslations("MyInfo");
+  const tA11y = await getTranslations("Accessibility");
+  const experiences = t.raw("experiences") as string[];
 
   return (
     <article id="hero" className={s.heroSection}>
@@ -20,33 +18,42 @@ export default function HeroSection() {
       </h1>
       <div className={s.heroCopy}>
         <p>
-          {messages.Home.heroSection.greeting1}
-          {messages.MyInfo.position} {messages.Home.heroSection.greeting2}{" "}
-          {skillNames.join(", ")}.
+          {t("greeting1")}
+          {tInfo("position")} {t("greeting2")} {experiences.join(", ")}.
         </p>
       </div>
 
       <div className={s.heroSectionPhoto}>
-        <Image fill src={"/images/My-Photo.png"} alt={"Foto de Dilan"}></Image>
+        <Image
+          fill
+          priority
+          sizes="(max-width: 900px) 70vw, 280px"
+          src="/images/My-Photo.png"
+          alt="Dilan Felipe Bernal Castaño"
+        />
       </div>
-      <section className={s.socialLinks}>
-        {socialItems.map((item, i) => (
-          <a
-            key={`${item.name}-${i}`}
-            href={item.info.link}
-            className={`${s.socialLinkContainer}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span
-              className={`${s.socialLink}`}
-              style={{ backgroundColor: item.info.color }}
+      <section className={s.socialLinks} aria-label={tA11y("socialLinks")}>
+        {socialItems.map((item, index) => {
+          const label = t(`social.${item.name}`);
+
+          return (
+            <a
+              key={`${item.name}-${index}`}
+              href={item.info.link}
+              className={s.socialLinkContainer}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <DinamicIcon icon={item.info.icon} width={19} color="#fff" />
-              {(messages.Home.heroSection.social as any)[item.name]}
-            </span>
-          </a>
-        ))}
+              <span
+                className={s.socialLink}
+                style={{ backgroundColor: item.info.color }}
+              >
+                <DinamicIcon icon={item.info.icon} width={19} color="#fff" />
+                {label}
+              </span>
+            </a>
+          );
+        })}
       </section>
     </article>
   );

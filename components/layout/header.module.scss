@@ -1,3 +1,5 @@
+@use "sass:math";
+
 $light-text-color: rgba(245, 245, 245, 0.88);
 @mixin brandMark {
   display: flex;
@@ -58,8 +60,8 @@ $light-text-color: rgba(245, 245, 245, 0.88);
   font-weight: 800;
   letter-spacing: -0.08em;
   img {
-    max-height: $perimeter/1.5;
-    max-width: $perimeter/1.5;
+    max-height: math.div($perimeter, 1.5);
+    max-width: math.div($perimeter, 1.5);
     margin: auto;
   }
 }
@@ -184,23 +186,48 @@ $light-text-color: rgba(245, 245, 245, 0.88);
     height: $font-size + 0.15;
 
     img {
-      max-height: $font-size / 1.5;
+      max-height: math.div($font-size, 1.5);
     }
   }
 
   .menuBlock {
     display: flex;
-    justify-items: end;
-    align-items: end;
-    align-content: end;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    align-content: center;
+    gap: 0.5rem;
     padding-bottom: 0;
     ul {
-      margin: 0 auto;
+      margin: 0;
       flex-direction: row;
     }
   }
+
+  .links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+
+  .links a {
+    padding: 0.35rem 0.3rem;
+    font-size: 0.85rem;
+  }
+
   .languageSwitch svg {
     display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .brandText {
+    display: none;
+  }
+
+  .brandBlock {
+    gap: 0;
   }
 }
 

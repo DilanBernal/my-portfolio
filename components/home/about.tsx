@@ -1,88 +1,71 @@
-"use client";
-
-import styles from "./about.module.scss";
-import { usePortfolioLocale } from "@/lib/locale-context";
+import { getTranslations } from "next-intl/server";
 import skills from "@/data/skills.json";
+import styles from "./about.module.scss";
 
-type SkillEntry = {
+type SkillItem = {
   name: string;
-  level: string;
+  level: number;
 };
 
-function formatSkillList(skills: SkillEntry[]) {
-  return skills.map((skill) => `${skill.name} ${skill.level}`).join(", ");
+type LevelKey = "0" | "1" | "2";
+
+const skillGroups = [
+  { key: "frontendSkill", items: skills.skills.frontend.list },
+  { key: "backend", items: skills.skills.backend.list },
+  { key: "database", items: skills.skills.database.list },
+  { key: "languages", items: skills.skills.programmingLanguages.list },
+] as const;
+
+const byLevelDesc = (a: SkillItem, b: SkillItem) => b.level - a.level;
+
+function sortedSkillNames(list: SkillItem[]) {
+  return [...list]
+    .sort(byLevelDesc)
+    .map((skill) => skill.name)
+    .join(", ");
 }
 
-export default function AboutSection() {
-  const { messages } = usePortfolioLocale();
-  const skillGroups = [
-    {
-      label: "Frontend",
-      items: skills.skills.frontend,
-    },
-    {
-      label: "Backend",
-      items: skills.skills.backend,
-    },
-    {
-      label: "Database",
-      items: skills.skills.database,
-    },
-    {
-      label: "Languages",
-      items: skills.skills.programmingLanguages,
-    },
-  ];
+function levelKey(level: number): LevelKey {
+  if (level >= 2) return "2";
+  if (level === 1) return "1";
+  return "0";
+}
+
+export default async function AboutSection() {
+  const t = await getTranslations("Home.about");
+  const tGlossary = await getTranslations("Glossary");
+  const tInfo = await getTranslations("MyInfo");
 
   return (
     <section id="about" className={styles.aboutSection}>
-      <h2>{messages.Home.about.title}</h2>
+      <h2>{t("title")}</h2>
       <p>
-        {messages.Home.about.summary1.description
-          .replace("{MyInfo.university}", messages.MyInfo.university.name)
-          .replace(
-            "{MyInfo.skills.frontend}",
-            [...skills.skills.frontend.list]
-              .sort((a, b) => b.level - a.level)
-              .map((x) => x.name)
-              .join(", "),
-          )
-          .replace(
-            "{MyInfo.skills.backend}",
-            [...skills.skills.backend.list]
-              .sort((a, b) => b.level + a.level)
-              .map((x) => x.name)
-              .join(", "),
-          )
-          .replace(
-            "{MyInfo.skills.database}",
-            [...skills.skills.database.list]
-              .sort((a, b) => b.level - a.level)
-              .map((x) => x.name)
-              .join(", "),
-          )}
+        {t("summary1.description", {
+          university: tInfo("university.name"),
+          frontend: sortedSkillNames(skills.skills.frontend.list),
+          backend: sortedSkillNames(skills.skills.backend.list),
+          database: sortedSkillNames(skills.skills.database.list),
+        })}
       </p>
       <div className={styles.skillsGrid}>
         {skillGroups.map((group) => (
-          <article key={group.label} className={styles.skillCard}>
-            <h3>{group.label}</h3>
+          <article key={group.key} className={styles.skillCard}>
+            <h3>{t(`skillGroups.${group.key}`)}</h3>
             <ul>
-              {group.items.list
-                .sort((a, b) => b.level - a.level)
-                .map((skill) => (
-                  <li key={skill.name}>
-                    <strong>{skill.name}</strong>
-                    <span>{(messages.Glossary as any)[Number(skill.level)]}</span>
-                  </li>
-                ))}
+              {[...group.items].sort(byLevelDesc).map((skill) => (
+                <li key={skill.name}>
+                  <strong>{skill.name}</strong>
+                  <span>{tGlossary(levelKey(skill.level))}</span>
+                </li>
+              ))}
             </ul>
           </article>
         ))}
       </div>
       <div className={styles.story}>
-        <p>{messages.Home.about.summary2.description1}.</p>
-        <p>{messages.Home.about.summary2.description2}.</p>
-        <p>{messages.Home.about.summary2.description3}.</p>
+        <p>{t("summary2.description1")}.</p>
+        <p>{t("summary2.description2")}.</p>
+        <p>{t("summary2.description3")}.</p>
       </div>
     </section>
   );
