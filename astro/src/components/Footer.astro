@@ -1,0 +1,145 @@
+---
+import { siteConfig } from "../lib/site";
+import { socialItems } from "../lib/social-items";
+import DinamicIcon from "./DynamicIcon.astro";
+---
+
+<footer class="footer">
+  <div class="inner">
+    <div class="copyBlock">
+      <p>
+        © {new Date().getFullYear()} {siteConfig.name}. Todos los derechos
+        reservados.
+      </p>
+      <p class="builtWith">
+        <a href="https://astro.build" target="_blank" rel="noopener noreferrer">
+          Astro
+        </a>
+      </p>
+    </div>
+    <ul class="socials">
+      {(socialItems ?? []).map((item) => {
+        return (
+          <li>
+            <a
+              target={item.info.link.startsWith("http") ? "_blank" : undefined}
+              rel={
+                item.info.link.startsWith("http")
+                  ? "noopener noreferrer"
+                  : undefined
+              }
+            >
+              <DinamicIcon icon={item.info.icon} width={17} color="#fff" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-left: 170px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(9, 8, 24, 0.6);
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+  }
+
+  .copyBlock {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .copyBlock p {
+    margin: 0;
+    color: rgba(245, 245, 245, 0.65);
+    font-size: 0.85rem;
+  }
+
+  .builtWith a {
+    color: rgba(245, 245, 245, 0.9);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .builtWith a:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+  }
+
+  .socials {
+    display: flex;
+    gap: 0.65rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition:
+      transform 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .socials a:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .backToTop {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(245, 245, 245, 0.72);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .backToTop:hover {
+    color: #f5f5f5;
+  }
+
+  @media (max-width: 900px) {
+    .footer {
+      padding-left: 0;
+    }
+
+    .inner {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .copyBlock {
+      justify-items: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .socials a,
+    .backToTop {
+      transition: none;
+    }
+
+    .socials a:hover {
+      transform: none;
+    }
+  }
+</style>
