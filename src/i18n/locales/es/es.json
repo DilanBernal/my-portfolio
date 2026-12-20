@@ -59,11 +59,11 @@
   },
   "Experience": {
     "title": "Experiencia",
-    "subtitle": "Experiencia académica y proyectos destacados.",
+    "subtitle": "Experiencia laboral",
     "current": "Actual",
     "technologies": "Tecnologías",
     "items": {
-      "academicProjects": {
+      "pevaar": {
         "company": "Proyectos académicos y personales",
         "role": "Desarrollador Full Stack",
         "period": "2022 — Presente",

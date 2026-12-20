@@ -2,10 +2,7 @@
 import { getT, type i18n_avaliable } from "../i18n/getT";
 import type { Project } from "../lib/models/project";
 import projectsData from "../data/projects.json";
-import {
-  IconBrandGithubFilled,
-  IconBrandLinkedinFilled,
-} from "@tabler/icons-astro";
+import { IconBrandGithubFilled } from "@tabler/icons-astro";
 import { ArrowUpRight } from "@lucide/astro";
 const lang = Astro.currentLocale as i18n_avaliable;
 const t = getT(lang, "Projects");
@@ -18,7 +15,7 @@ const projects = projectsData as Project[];
 
   <div class="grid">
     {projects.map((proyect, index) => (
-      <article>
+      <article class="card">
         <div class="cardHeader">
           <h3>{t.items[proyect.id].name}</h3>
           <span class="cardIndex" aria-hidden="true">

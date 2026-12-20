@@ -1,22 +1,17 @@
 ---
 import { getT, type i18n_avaliable } from "../i18n/getT";
-import type { Project } from "../lib/models/project";
-import projectsData from "../data/projects.json";
-import {
-  IconBrandGithubFilled,
-  IconBrandLinkedinFilled,
-} from "@tabler/icons-astro";
-import { ArrowUpRight } from "@lucide/astro";
+import { Image } from "astro:assets";
+import logoImage from "../assets/images/MyLogo.png";
 const lang = Astro.currentLocale as i18n_avaliable;
 const t = getT(lang, "Header");
-const tA11y = getT(lang, "Accessibility");
-const projects = projectsData as Project[];
 ---
 
 <header class="header">
   <nav class="nav">
     <div class="brandBlock">
-      <div class="brandMark"></div>
+      <div class="brandMark">
+        <Image src={logoImage} alt="Dilan Bernal Logo Image" sizes="84px" />
+      </div>
       <span class="brandText">{t.brand}</span>
     </div>
     <div class="menuBlock">

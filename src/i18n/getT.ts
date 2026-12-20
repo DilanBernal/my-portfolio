@@ -12,5 +12,5 @@ export function getT(lang: i18n_avaliable, section: i18nSections): any {
   }
 }
 
-export type i18nSections = "Home" | "MyInfo" | "Accessibility" | "Glossary" | "Projects" | "Header";
+export type i18nSections = "Home" | "MyInfo" | "Accessibility" | "Glossary" | "Projects" | "Header" | "Experience" | "Contact";
 export type i18n_avaliable = "en" | 'es';
