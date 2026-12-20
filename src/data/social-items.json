@@ -1,0 +1,26 @@
+[
+  {
+    "name": "linkedin",
+    "info": {
+      "link": "https://www.linkedin.com/in/dilan-felipe-bernal",
+      "icon": "linkedin",
+      "color": "#0a66c2"
+    }
+  },
+  {
+    "name": "github",
+    "info": {
+      "link": "https://github.com/DilanBernal",
+      "icon": "github",
+      "color": "#181717"
+    }
+  },
+  {
+    "name": "mail",
+    "info": {
+      "link": "mailto:dilanfbernalc@gmail.com",
+      "icon": "email",
+      "color": "#8b6179"
+    }
+  }
+]

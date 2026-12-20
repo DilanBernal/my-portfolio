@@ -1,0 +1,187 @@
+---
+import skills from "../data/skills.json";
+import type { i18n_avaliable } from "../i18n/getT";
+import { getT } from "../i18n/getT";
+type SkillItem = {
+  name: string;
+  level: number;
+};
+
+type LevelKey = "0" | "1" | "2";
+
+const skillGroups = [
+  { key: "frontendSkill", items: skills.skills.frontend.list },
+  { key: "backend", items: skills.skills.backend.list },
+  { key: "database", items: skills.skills.database.list },
+  { key: "languages", items: skills.skills.programmingLanguages.list },
+] as const;
+
+const byLevelDesc = (a: SkillItem, b: SkillItem) => b.level - a.level;
+
+function sortedSkillNames(list: SkillItem[]) {
+  return [...list]
+    .sort(byLevelDesc)
+    .map((skill) => skill.name)
+    .join(", ");
+}
+
+function levelKey(level: number): LevelKey {
+  if (level >= 2) return "2";
+  if (level === 1) return "1";
+  return "0";
+}
+
+const lang = Astro.currentLocale as i18n_avaliable;
+const t = getT(lang, "Home").about;
+const tGlossary = getT(lang, "Glossary");
+const tInfo = getT(lang, "MyInfo");
+---
+
+<section id="about" class="aboutSection">
+  <h2>{t.title}</h2>
+  <p>
+    {t.summary1.description
+      .replaceAll("{university}", tInfo.university.name)
+      .replaceAll("{frontend}", sortedSkillNames(skills.skills.frontend.list))
+      .replaceAll("{backend}", sortedSkillNames(skills.skills.backend.list))
+      .replaceAll("{database}", sortedSkillNames(skills.skills.database.list))}
+  </p>
+  <div class="skillsGrid">
+    {skillGroups.map((group) => (
+      <article class="skillCard">
+        <h3>{t.skillGroups[group.key]}</h3>
+        <ul>
+          {[...group.items].sort(byLevelDesc).map((skill) => (
+            <li>
+              <strong>{skill.name}</strong>
+              <span>{tGlossary[levelKey(skill.level)]}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+  <div class="story">
+    <p>{t.summary2.description1}.</p>
+    <p>{t.summary2.description2}.</p>
+    <p>{t.summary2.description3}.</p>
+  </div>
+</section>
+
+<style>
+  .aboutSection {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 4rem 1.25rem 6rem;
+  }
+
+  .aboutSection h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    margin: 0 0 1rem;
+  }
+
+  .aboutSection > p {
+    max-width: 70ch;
+    line-height: 1.7;
+    color: rgba(245, 245, 245, 0.9);
+    position: relative;
+    padding-left: 20px;
+    &::before {
+      content: "";
+      left: 2px;
+      position: absolute;
+      width: 2px;
+      height: 100%;
+      background-color: rgba(245, 245, 245, 0.4);
+    }
+  }
+
+  .skillsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .skillCard,
+  .story {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 1.25rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  }
+
+  .skillCard h3 {
+    margin: 0 0 0.85rem;
+    font-size: 1.05rem;
+    position: relative;
+    border-top: 2px white solid;
+    border-top-right-radius: 300px 150px;
+    &::before {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 2px;
+      bottom: -5px;
+      left: 10px;
+      border-radius: 20px;
+      background-color: white;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 150.5px;
+      height: 36px;
+      bottom: -9.444px;
+      transform: rotate(45deg);
+      width: 2px;
+      background-color: white;
+      border-radius: 20px;
+    }
+  }
+
+  .skillCard ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .skillCard li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .skillCard li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .skillCard strong {
+    font-weight: 600;
+  }
+
+  .skillCard span {
+    color: rgba(245, 245, 245, 0.7);
+    white-space: nowrap;
+  }
+
+  .story {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .story p {
+    margin: 0;
+    line-height: 1.7;
+    color: rgba(245, 245, 245, 0.86);
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import { Mail } from "@lucide/astro";
+import type { AVAILABLE_ICONS, IconOptions } from "../lib/AVAILABLE_ICONS";
+import {
+  IconBrandGithubFilled,
+  IconBrandLinkedinFilled,
+} from "@tabler/icons-astro";
+
+export type Props = IconOptions & {
+  icon: AVAILABLE_ICONS;
+};
+
+const { icon: option, ...options } = Astro.props;
+---
+
+{option === "github" ? (
+  <IconBrandGithubFilled {...options} />
+) : option === "email" ? (
+  <Mail {...options} />
+) : (
+  <IconBrandLinkedinFilled {...options} />
+)}

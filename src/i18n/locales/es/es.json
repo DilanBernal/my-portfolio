@@ -1,0 +1,123 @@
+{
+  "Home": {
+    "heroSection": {
+      "greeting1": "¡Hola!, yo soy un ",
+      "greeting2": "con experiencia en ",
+      "experiences": [
+        "Desarrollo de aplicaciones web",
+        "Desarrollo de aplicaciones backend",
+        "Desarrollo de aplicaciones móviles"
+      ],
+      "social": {
+        "linkedin": "Mi linkedin",
+        "github": "Mi GitHub",
+        "mail": "Mi correo"
+      }
+    },
+    "about": {
+      "title": "Sobre mí",
+      "summary1": {
+        "description": "Soy estudiante de {university}, pronto a graduarme. Cuento con experiencia en desarrollo frontend con {frontend}, desarrollo backend con {backend} y bases de datos con {database}. Soy una persona apasionada por la tecnología, buscando una oportunidad para desafiarme a mí mismo y aportar todas mis capacidades."
+      },
+      "summary2": {
+        "description1": "Desde pequeño me ha atraído la tecnología, siendo de las personas que le entregaba a los profesores los trabajos de primera, ayudando a mis compañeros y haciendo trabajo extra por entretenimiento",
+        "description2": "En mi adolescencia me empezaron a interesar las computadoras en sentido de hardware, por lo que en mi familia siempre les terminaba ayudando con la tecnología, sea con un programa, a comprar un equipo tecnológico o algo parecido, lo cual en ese tiempo me gustaba bastante",
+        "description3": "Para mi último año en el colegio, teníamos de proyecto de grado hacer una aplicación de cualquier tipo, y con mi equipo elegimos un videojuego, que terminé programando en su mayoría con Unity y C#"
+      },
+      "skillGroups": {
+        "frontendSkill": "Frontend",
+        "backend": "Backend",
+        "database": "Bases de datos",
+        "languages": "Lenguajes"
+      }
+    }
+  },
+  "Projects": {
+    "title": "Proyectos",
+    "subtitle": "Una selección de proyectos académicos y personales donde he aplicado mis habilidades de desarrollo.",
+    "technologies": "Tecnologías",
+    "viewCode": "Ver código",
+    "viewDemo": "Ver demo",
+    "items": {
+      "portfolio": {
+        "name": "Portafolio Personal",
+        "description": "Portafolio bilingüe construido con Next.js, React y next-intl, con renderizado estático, metadata localizada y despliegue en Vercel."
+      },
+      "inventory": {
+        "name": "Sistema de Inventario",
+        "description": "Aplicación de gestión de inventario con autenticación, operaciones CRUD, control de stock y reportes."
+      },
+      "unityGame": {
+        "name": "Videojuego de Grado",
+        "description": "Videojuego desarrollado como proyecto de grado, con mecánicas de juego, interfaz y progresión implementadas en Unity y C#."
+      },
+      "pocketUnion": {
+        "name": "Pocket Union",
+        "description": "Videojuego desarrollado como proyecto de grado, con mecánicas de juego, interfaz y progresión implementadas en Unity y C#."
+      }
+    }
+  },
+  "Experience": {
+    "title": "Experiencia",
+    "subtitle": "Experiencia laboral",
+    "current": "Actual",
+    "technologies": "Tecnologías",
+    "items": {
+      "pevaar": {
+        "company": "Proyectos académicos y personales",
+        "role": "Desarrollador Full Stack",
+        "period": "2022 — Presente",
+        "description": "Desarrollo de aplicaciones web y backend para proyectos de la universidad, aplicando buenas prácticas, control de versiones y trabajo en equipo."
+      },
+      "degreeProject": {
+        "company": "Uniempresarial",
+        "role": "Desarrollador de videojuegos",
+        "period": "2025 — 2026",
+        "description": "Programación principal de un videojuego en Unity y C#, incluyendo lógica de juego, interfaz y pruebas."
+      }
+    }
+  },
+  "Contact": {
+    "eyebrow": "Contacto",
+    "title": "¿Trabajamos juntos?",
+    "subtitle": "Estoy abierto a oportunidades de desarrollo web, backend y móvil. Escríbeme y hablemos de tu proyecto.",
+    "cta": "Enviar un correo",
+    "emailLabel": "Correo electrónico"
+  },
+  "Footer": {
+    "rights": "Todos los derechos reservados.",
+    "builtWith": "Construido con",
+    "backToTop": "Volver arriba"
+  },
+  "Header": {
+    "about": "Sobre mí",
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "contact": "Contacto",
+    "brand": "Desarrollador de Software"
+  },
+  "Accessibility": {
+    "skipToContent": "Saltar al contenido",
+    "language": "Idioma",
+    "socialLinks": "Redes sociales",
+    "mainNavigation": "Navegación principal"
+  },
+  "Metadata": {
+    "title": "Dilan Felipe Bernal Castaño | Ingeniero de Software",
+    "description": "Portafolio de Dilan Felipe Bernal Castaño, ingeniero de software con experiencia en desarrollo web, backend y móvil.",
+    "ogImageAlt": "Dilan Bernal | Ingeniero de Software"
+  },
+  "MyInfo": {
+    "university": {
+      "name": "Uniempresarial",
+      "status": "pronto a graduarme",
+      "extra": "Universidad de la Cámara de Comercio De Bogotá"
+    },
+    "position": "Ingeniero de Software"
+  },
+  "Glossary": {
+    "0": "Básico",
+    "1": "Intermedio",
+    "2": "Avanzado"
+  }
+}

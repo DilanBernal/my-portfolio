@@ -1,0 +1,43 @@
+[
+  {
+    "id": "portfolio",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "SCSS",
+      "next-intl"
+    ],
+    "repository": "https://github.com/DilanBernal/my-portfolio",
+    "demo": "https://dilan-portfolio.vercel.app"
+  },
+  {
+    "id": "inventory",
+    "technologies": [
+      "Spring Boot",
+      "Angular",
+      "MySQL"
+    ],
+    "repository": null,
+    "demo": null
+  },
+  {
+    "id": "unityGame",
+    "technologies": [
+      "Unity",
+      "C#"
+    ],
+    "repository": null,
+    "demo": null
+  },
+  {
+    "id": "pocketUnion",
+    "technologies": [
+      "Flutter",
+      "Dart",
+      "Supabase"
+    ],
+    "repository": null,
+    "demo": "https://landing.pocket-union.com"
+  }
+]

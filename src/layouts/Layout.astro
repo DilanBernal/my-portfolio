@@ -1,0 +1,127 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import "../styles/global.css";
+import { Font } from "astro:assets";
+---
+
+<!doctype html>
+<html lang="en" data-scroll-behavior="smooth" class="h-full antialiased">
+  <head>
+    <Font cssVariable="--font-montserrat" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Dilan Bernal | Software Engineer</title>
+  </head>
+  <body class="min-h-full flex flex-col">
+    <a href="#main-content" class="skip-link"></a>
+    <Header />
+    <slot />
+    <Footer />
+  </body>
+</html>
+
+<style lang="scss" is:global>
+  $gradient-color-1: #24243e 2%;
+  $gradient-color-2: #302b63 30%;
+  $gradient-color-3: #0f0c29 130%;
+  $gradieng-angle: 70deg;
+
+  :root {
+    --background: #0f0c29;
+    --foreground: #f5f5f5;
+    font-family: var(--font-montserrat), system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :where(a, button, select, [tabindex]):focus-visible {
+    outline: 2px solid rgba(245, 245, 245, 0.9);
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100%;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: #f5f5f5;
+    color: #0f0c29;
+    font-weight: 600;
+    text-decoration: none;
+    transition: top 150ms ease;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  #main-content:focus {
+    outline: none;
+  }
+
+  main section[id] {
+    scroll-margin-top: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    color: whitesmoke;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+    margin: 0;
+    background: #0f0c29;
+    background: -webkit-linear-gradient(
+      $gradieng-angle,
+      $gradient-color-1,
+      $gradient-color-2,
+      $gradient-color-3
+    );
+    background: linear-gradient(
+      $gradieng-angle,
+      $gradient-color-1,
+      $gradient-color-2,
+      $gradient-color-3
+    );
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .page-shell {
+    min-height: 100vh;
+    padding-left: 170px;
+  }
+
+  .page-stack {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (max-width: 900px) {
+    .page-shell {
+      padding-left: 0;
+    }
+    .page-stack {
+      padding-top: 22vh;
+    }
+    main section[id] {
+      scroll-margin-top: 8rem;
+    }
+  }
+</style>

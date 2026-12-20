@@ -1,0 +1,28 @@
+[
+  {
+    "id": "pevaar",
+    "current": false,
+    "period": {
+      "startDate": "01/13/2025",
+      "endDate": "07/06/2026"
+    },
+    "technologies": [
+      "Angular",
+      ".Net",
+      "SQL Server",
+      "MongoDB"
+    ]
+  },
+  {
+    "id": "degreeProject",
+    "current": false,
+    "period": {
+      "startDate": "13/01/2025",
+      "endDate": "6/07/2026"
+    },
+    "technologies": [
+      "Unity",
+      "C#"
+    ]
+  }
+]

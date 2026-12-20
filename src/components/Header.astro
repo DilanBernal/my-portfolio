@@ -1,0 +1,286 @@
+---
+import { getT, type i18n_avaliable } from "../i18n/getT";
+import { Image } from "astro:assets";
+import logoImage from "../assets/images/MyLogo.png";
+const lang = Astro.currentLocale as i18n_avaliable;
+const t = getT(lang, "Header");
+---
+
+<header class="header">
+  <nav class="nav">
+    <div class="brandBlock">
+      <div class="brandMark">
+        <Image src={logoImage} alt="Dilan Bernal Logo Image" sizes="84px" />
+      </div>
+      <span class="brandText">{t.brand}</span>
+    </div>
+    <div class="menuBlock">
+      <ul class="links">
+        <li>
+          <a href="#about">{t.about}</a>
+        </li>
+        <li>
+          <a href="#projects">{t.projects}</a>
+        </li>
+        <li>
+          <a href="#experience">{t.experience}</a>
+        </li>
+        <li>
+          <a href="#contact">{t.contact}</a>
+        </li>
+      </ul>
+      <ul class="languageSwitch">
+        <li>
+          <select name="language" id="language-switch">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<style lang="scss">
+  @use "sass:math";
+
+  $light-text-color: rgba(245, 245, 245, 0.88);
+  @mixin brandMark {
+    display: flex;
+    aspect-ratio: 1 / 1;
+    border-radius: 22px;
+    background: radial-gradient(circle at 30% 30%, #3b2f7c 0%, #19153d 70%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    position: relative;
+
+    img {
+      filter: invert(1);
+
+      aspect-ratio: 1/1;
+    }
+  }
+
+  .header {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 170px;
+    z-index: 20;
+    padding: 0.75rem;
+    animation: entrada 0.5s ease-out;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100vh - 1.5rem);
+    padding: 1rem 0.8rem;
+    border-radius: 18px;
+    background: linear-gradient(
+      180deg,
+      rgba(12, 11, 32, 0.98),
+      rgba(20, 16, 45, 0.98)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(18px);
+  }
+
+  .brandBlock {
+    display: grid;
+    place-items: center;
+    gap: 0.4rem;
+    padding-top: 0.25rem;
+  }
+
+  .brandMark {
+    @include brandMark;
+    $perimeter: 84px;
+
+    width: $perimeter;
+    height: $perimeter;
+
+    font-size: 3.2rem;
+    font-weight: 800;
+    letter-spacing: -0.08em;
+    img {
+      max-height: math.div($perimeter, 1.5);
+      max-width: math.div($perimeter, 1.5);
+      margin: auto;
+    }
+  }
+
+  .brandText {
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.2;
+    color: $light-text-color;
+  }
+
+  .menuBlock {
+    display: grid;
+    gap: 1rem;
+    align-content: center;
+    justify-items: start;
+    flex-grow: 1;
+    padding-bottom: 1rem;
+  }
+
+  .links,
+  .languageSwitch {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .links a,
+  .languageSwitch button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 0.45rem 0.35rem;
+    border-radius: 0.85rem;
+    transition:
+      transform 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease;
+    font-size: 0.95rem;
+  }
+
+  .languageSwitch select {
+    border-radius: 20px;
+    background-color: transparent;
+    border-color: transparent;
+    color: $light-text-color;
+    padding: 0.3lh 1.2em;
+    option {
+      background-color: #3b2f7cdf;
+      color: $light-text-color;
+      border-width: 0px;
+      font-size: 0.8em;
+    }
+  }
+  .languageSwitch select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+  ::picker(select) {
+    background-color: #3b2f7c4f;
+    border-radius: 2px;
+    border: 0;
+    color: $light-text-color;
+    animation: entrada 0.2s ease-in-out;
+  }
+  .languageSwitch select::picker-icon {
+    content: ">";
+    transform: rotate(90deg);
+    transition: 0.2s transform;
+  }
+
+  .languageSwitch select:open::picker-icon {
+    transform: rotate(calc(90deg * 3));
+    transition: 0.2s transform;
+  }
+
+  .links a:hover,
+  .languageSwitch button:hover,
+  .active {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.08);
+    transform: translateX(2px);
+  }
+
+  .languageSwitch button {
+    cursor: pointer;
+    font: inherit;
+  }
+
+  @media (max-width: 900px) {
+    .header {
+      position: fixed;
+      width: 100%;
+      padding: 0.75rem 0.75rem 0;
+      animation-duration: 0;
+    }
+
+    .nav {
+      min-height: auto;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brandBlock {
+      padding-top: 0;
+    }
+    .brandMark {
+      $font-size: 1.6em;
+      width: $font-size + 0.15;
+      font-size: $font-size;
+      height: $font-size + 0.15;
+
+      img {
+        max-height: math.div($font-size, 1.5);
+      }
+    }
+
+    .menuBlock {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      align-content: center;
+      gap: 0.5rem;
+      padding-bottom: 0;
+      ul {
+        margin: 0;
+        flex-direction: row;
+      }
+    }
+
+    .links {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.35rem;
+    }
+
+    .links a {
+      padding: 0.35rem 0.3rem;
+      font-size: 0.85rem;
+    }
+
+    .languageSwitch svg {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .brandText {
+      display: none;
+    }
+
+    .brandBlock {
+      gap: 0;
+    }
+  }
+
+  @keyframes entrada {
+    0% {
+      opacity: 0;
+      transform: translateX(-100px);
+    }
+    to {
+    }
+  }
+</style>
