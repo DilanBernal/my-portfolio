@@ -53,7 +53,7 @@
       },
       "pocketUnion": {
         "name": "Pocket Union",
-        "description": "Videojuego desarrollado como proyecto de grado, con mecánicas de juego, interfaz y progresión implementadas en Unity y C#."
+        "description": "App movil para la gestion de finanzas en pareja con una estetica Synth Wave"
       }
     }
   },
@@ -64,7 +64,7 @@
     "technologies": "Tecnologías",
     "items": {
       "pevaar": {
-        "company": "Proyectos académicos y personales",
+        "company": "Pevaar",
         "role": "Desarrollador Full Stack",
         "period": "2022 — Presente",
         "description": "Desarrollo de aplicaciones web y backend para proyectos de la universidad, aplicando buenas prácticas, control de versiones y trabajo en equipo."

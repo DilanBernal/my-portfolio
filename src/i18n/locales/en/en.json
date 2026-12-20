@@ -50,6 +50,10 @@
       "unityGame": {
         "name": "Capstone Video Game",
         "description": "Video game developed as a capstone project, with gameplay mechanics, UI and progression implemented in Unity and C#."
+      },
+      "pocketUnion": {
+        "name": "Pocket Union",
+        "description": "Mobile app to the finance gestion in couple with a synth wave aesthetic."
       }
     }
   },
@@ -59,8 +63,8 @@
     "current": "Current",
     "technologies": "Technologies",
     "items": {
-      "academicProjects": {
-        "company": "Academic and personal projects",
+      "pevaar": {
+        "company": "Pevaar",
         "role": "Full Stack Developer",
         "period": "2022 — Present",
         "description": "Web and backend application development for university projects, applying best practices, version control and teamwork."
