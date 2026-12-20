@@ -39,6 +39,10 @@
     "viewCode": "View code",
     "viewDemo": "View demo",
     "items": {
+      "pocketUnion": {
+        "name": "Pocket Union",
+        "description": "Mobile app to the finance gestion in couple with a synth wave aesthetic."
+      },
       "portfolio": {
         "name": "Personal Portfolio",
         "description": "Bilingual portfolio built with Next.js, React and next-intl, featuring static rendering, localized metadata and deployment on Vercel."
@@ -50,10 +54,6 @@
       "unityGame": {
         "name": "Capstone Video Game",
         "description": "Video game developed as a capstone project, with gameplay mechanics, UI and progression implemented in Unity and C#."
-      },
-      "pocketUnion": {
-        "name": "Pocket Union",
-        "description": "Mobile app to the finance gestion in couple with a synth wave aesthetic."
       }
     }
   },
