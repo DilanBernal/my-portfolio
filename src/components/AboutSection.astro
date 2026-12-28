@@ -68,7 +68,7 @@ const tInfo = getT(lang, "MyInfo");
   </div>
 </section>
 
-<style>
+<style lang="scss">
   .aboutSection {
     max-width: 1180px;
     margin: 0 auto;
@@ -105,21 +105,26 @@ const tInfo = getT(lang, "MyInfo");
 
   .skillCard,
   .story {
-    background: rgba(255, 255, 255, 0.05);
+    background: --alpha(var(--color-slate-700) / 5%);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 24px;
     padding: 1.25rem;
+    backdrop-filter: blur(4px);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  }
+  .skillCard {
+    // background: radial-gradient(elipse at 30%, var(--color-black), white);
   }
 
   .skillCard h3 {
     margin: 0 0 0.85rem;
     font-size: 1.05rem;
     position: relative;
-    border-top: 2px white solid;
-    border-top-right-radius: 300px 150px;
+
+    // border-top: 2px white solid;
+    // border-top-right-radius: 300px 150px;
     &::before {
-      content: "";
+      // content: "";
       position: absolute;
       width: 130px;
       height: 2px;
@@ -130,7 +135,7 @@ const tInfo = getT(lang, "MyInfo");
     }
 
     &::after {
-      content: "";
+      // content: "";
       position: absolute;
       left: 150.5px;
       height: 36px;

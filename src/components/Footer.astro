@@ -22,7 +22,18 @@ import DinamicIcon from "./DynamicIcon.astro";
         return (
           <li>
             <a
-              target={item.info.link.startsWith("http") ? "_blank" : undefined}
+              target={
+                item.info.link.startsWith("http") ||
+                item.info.link.startsWith("mailto")
+                  ? "_blank"
+                  : undefined
+              }
+              href={
+                item.info.link.startsWith("http") ||
+                item.info.link.startsWith("mailto")
+                  ? item.info.link
+                  : "#"
+              }
               rel={
                 item.info.link.startsWith("http")
                   ? "noopener noreferrer"
