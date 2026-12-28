@@ -3,6 +3,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import "../styles/global.css";
 import { Font } from "astro:assets";
+import SpeedInsights from "@vercel/speed-insights/astro";
 ---
 
 <!doctype html>
@@ -21,6 +22,7 @@ import { Font } from "astro:assets";
     <Header />
     <slot />
     <Footer />
+    <SpeedInsights />
   </body>
 </html>
 
