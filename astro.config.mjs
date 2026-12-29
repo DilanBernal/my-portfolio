@@ -3,6 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
+import editor from '@animatorkit/editor/vite';
 // https://astro.build/config
 export default defineConfig({
   fonts: [{
@@ -22,6 +23,6 @@ export default defineConfig({
     defaultLocale: "es",
   },
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss(), editor({ docked: false })]
   }
 });

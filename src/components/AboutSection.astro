@@ -38,28 +38,38 @@ const tInfo = getT(lang, "MyInfo");
 ---
 
 <section id="about" class="aboutSection">
-  <h2>{t.title}</h2>
-  <p>
-    {t.summary1.description
-      .replaceAll("{university}", tInfo.university.name)
-      .replaceAll("{frontend}", sortedSkillNames(skills.skills.frontend.list))
-      .replaceAll("{backend}", sortedSkillNames(skills.skills.backend.list))
-      .replaceAll("{database}", sortedSkillNames(skills.skills.database.list))}
-  </p>
-  <div class="skillsGrid">
-    {skillGroups.map((group) => (
-      <article class="skillCard">
-        <h3>{t.skillGroups[group.key]}</h3>
-        <ul>
-          {[...group.items].sort(byLevelDesc).map((skill) => (
-            <li>
-              <strong>{skill.name}</strong>
-              <span>{tGlossary[levelKey(skill.level)]}</span>
-            </li>
-          ))}
-        </ul>
-      </article>
-    ))}
+  <div class="aboutScrollTrack">
+    <div class="aboutSticky">
+      <h2>{t.title}</h2>
+      <p class="aboutDescription">
+        {t.summary1.description
+          .replaceAll("{university}", tInfo.university.name)
+          .replaceAll(
+            "{frontend}",
+            sortedSkillNames(skills.skills.frontend.list),
+          )
+          .replaceAll("{backend}", sortedSkillNames(skills.skills.backend.list))
+          .replaceAll(
+            "{database}",
+            sortedSkillNames(skills.skills.database.list),
+          )}
+      </p>
+      <div class="skillsGrid">
+        {skillGroups.map((group) => (
+          <article class="skillCard">
+            <h3>{t.skillGroups[group.key]}</h3>
+            <ul>
+              {[...group.items].sort(byLevelDesc).map((skill) => (
+                <li>
+                  <strong>{skill.name}</strong>
+                  <span>{tGlossary[levelKey(skill.level)]}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
   </div>
   <div class="story">
     <p>{t.summary2.description1}.</p>
@@ -80,7 +90,7 @@ const tInfo = getT(lang, "MyInfo");
     margin: 0 0 1rem;
   }
 
-  .aboutSection > p {
+  .aboutDescription {
     max-width: 70ch;
     line-height: 1.7;
     color: rgba(245, 245, 245, 0.9);
@@ -103,14 +113,39 @@ const tInfo = getT(lang, "MyInfo");
     margin-top: 2rem;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .aboutScrollTrack {
+      min-height: 260vh;
+      position: relative;
+    }
+
+    .aboutSticky {
+      position: sticky;
+      top: 2rem;
+      padding-bottom: 3rem;
+    }
+
+    .skillsGrid {
+      grid-template-columns: minmax(0, min(360px, 72vw));
+      justify-content: center;
+      margin-top: 2.5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .skillCard {
+      grid-area: 1 / 1;
+      position: relative;
+    }
+  }
+
   .skillCard,
   .story {
-    background: --alpha(var(--color-slate-700) / 5%);
+    background: rgba(15, 18, 38, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 24px;
     padding: 1.25rem;
-    backdrop-filter: blur(4px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
   }
   .skillCard {
     // background: radial-gradient(elipse at 30%, var(--color-black), white);
@@ -190,3 +225,7 @@ const tInfo = getT(lang, "MyInfo");
     color: rgba(245, 245, 245, 0.86);
   }
 </style>
+
+<script>
+  import "../scripts/aboutAnimations";
+</script>
