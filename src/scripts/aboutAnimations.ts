@@ -1,4 +1,6 @@
-import "@animatorkit/editor";
+if (import.meta.env.DEV) {
+  await import("@animatorkit/editor");
+}
 
 import {
   createScope,
@@ -16,7 +18,7 @@ const scope = createScope({
 });
 
 scope.add((self) => {
-  const { reduceMotion } = self.matches;
+  const { reduceMotion } = self!.matches;
   if (reduceMotion) return;
 
   const titleSplit = splitText("#about h2", {
